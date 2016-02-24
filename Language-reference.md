@@ -40,16 +40,41 @@ arena "You've came into the arena. The crowds are cheering."
 - STR1024 *"string"* Node description.
 
 ### var
-Declares and defines a variable.
+Declares and defines a variable. For time being, variables can contain integers only.
+
+**Syntax**
 ```
-var answer:= 42
+var varName:= number|range|anotherVar
 ```
 - **var** keyword
-- STR32 *variable* unique variable identifier
-- **:=** set operator
-- INT32 *number* which is assigned as the default value to the variable.
+- STR32 *varName* unique variable identifier
+- **:=** assign operator
+- INT32 *number* is an integer constant
+- STR32 *range* is in format i.e. 1-6 (spaces around dash possible, pick a random number from 1 to 6 inclusive)
+- STR32 *anotherVar* is another variable (copied by value)
 
+**Example**
+```
+var strength := 13 - 18
+```
 If non-declared variable is used, no error is generated, the variable is auto-created on the first use and assigned to 0.
+
+### property
+Defines property, which is displayed next to player's options.
+
+**Syntax**
+```
+property varName "show" [range]
+```
+- **property** keyword
+- STR32 *varName* (private) variable used for the property
+- STR32 *"show"* what to show next to the players options
+
+**example**
+```
+property strength "Current strength" 1-21
+```
+**Output:** Current strength(17)
 
 ## section map
 **Syntax**
