@@ -69,6 +69,7 @@ property varName "show" [range]
 - **property** keyword
 - STR32 *varName* (private) variable used for the property
 - STR32 *"show"* what to show next to the players options
+- STR32 *range* keep the variable in that range
 
 **example**
 ```
