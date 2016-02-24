@@ -34,7 +34,7 @@ start "Welcome to the game. Play or die!" arena
 
 ### node
 ```
-arena "You've came int the arena. The crowds are cheering."
+arena "You've came into the arena. The crowds are cheering."
 ```
 - STR32 *node* unique node identifier
 - STR1024 *"string"* Node description.
