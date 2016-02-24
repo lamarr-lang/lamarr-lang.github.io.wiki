@@ -1,6 +1,6 @@
 ## Code structure
 
-The code consists from **sections** and **global commands** (outside of a section). Section starts with *header* and ends with empty line.
+The code consists of **sections** and **global commands** (outside of a section). Section starts with *header* and ends with empty line.
 
 ```
 item "Key" "There is a key on the desk."       <-- this is header
