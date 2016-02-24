@@ -119,3 +119,22 @@ If use is ommited, the item can't be used. Only items in player's inventory can 
 - **on** keyword uses the item on some other item placed in player's inventory or in the node where the player is located.
 
 The meaning of other commands is as described in check. The **on** priority is higher than **first** priority.
+
+### boring
+The boring section provides enables the action and provides the default *textMod* for that.
+
+Example (summary syntax):
+```
+item key "Key"
+  boring pick,check,use,lay
+  use on doors (atnode room) unlockDoors
+```
+Example (per action syntax):
+```
+item key "Key"
+  pick boring
+  check boring
+  use boring
+  use on doors (atnode room) unlockDoors
+  lay boring
+```
