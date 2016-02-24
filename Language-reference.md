@@ -50,3 +50,23 @@ var answer:= 42
 - INT32 *number* which is assigned as the default value to the variable.
 
 If non-declared variable is used, no error is generated, the variable is auto-created on the first use and assigned to 0.
+
+## section map
+**Syntax**
+```
+map
+  [oneway] fromNode "Description" toNode [modName]
+  ...
+```
+- optional **oneway** keyword means the path is not bidirectional
+- STR32 *fromNode* unique node identifier; node which the player wishes to leave
+- STR32 *"Description"* used as "Go" option. The first big letter is used as activating key and must be unique in node "Go" option.
+- STR32 *toNode* unique node identifier; the destination of player's movement
+- optional STR32 *modName* unique mod identifier; mod which is executed on the movement; there is a special mod **move** which (if exists) is executed on every move
+**Example**
+```
+map
+  room "Out" corridor wentOut
+  corridor "Room" room
+  oneway corridor "Hall" hall
+```
