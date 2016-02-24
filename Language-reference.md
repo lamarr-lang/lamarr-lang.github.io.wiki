@@ -95,7 +95,7 @@ If location is ommited, it is placed into player's inventory.
 - **player** keyword places the item into player's inventory.
 
 ### check
-If check is omitted, the item is not displayed as a subject to check. Besides any item in the player's inventory or in the node with the player can be checked.
+If check is omitted, the item is not displayed as a subject to check. Besides of that, any item in the player's inventory or in the node with the player can be checked.
 - **first** keyword applies the mod only on the first check
 - **check** keyword
 - STR512 *(cond)* mod is run only if the condition is satisfied
@@ -105,7 +105,7 @@ If check is omitted, the item is not displayed as a subject to check. Besides an
 There can be multiple check statements. The last satisfying command is used, but the cond statements, if satisfied, have higher priority and keyword **first** has even higher priority than cond.
 
 ### lay
-If lay is omitted, the player can't get rid of that item (unless by mod command *delitem*). Besides any item in the player's inventory can be returned in some node. The meaning of other commands is as described in check.
+If lay is omitted, the player can't get rid of that item (unless by mod command *delitem*). Besides of that, any item in the player's inventory can be returned in some node. The meaning of other commands is as described in check.
 
 ### pick
 If pick is ommited, the item can't be picked.
