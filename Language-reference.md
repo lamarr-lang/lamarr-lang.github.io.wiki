@@ -63,6 +63,7 @@ map
 - STR32 *"Description"* used as "Go" option. The first big letter is used as activating key and must be unique in node "Go" option.
 - STR32 *toNode* unique node identifier; the destination of player's movement
 - optional STR32 *modName* unique mod identifier; mod which is executed on the movement; there is a special mod **move** which (if exists) is executed on every move
+
 **Example**
 ```
 map
@@ -70,3 +71,51 @@ map
   corridor "Room" room
   oneway corridor "Hall" hall
 ```
+
+## section item
+Describes an item in the game: where it is located, how it can be picked, checked, used or layed.
+
+**Syntax**
+```
+item name "show" ["appendix"]
+  [ [static] location no|nodeName|player ]
+  [ [first] pick [no] [(cond)] "textMod"|modName ]
+  [ [first] check [(cond)] "textMod"|modName ]
+  [ [first] use [on target] [(cond)] "textMod"|modName ]
+  [ [first] lay [(cond)] "textMod"|modName ]
+  [ pick [no]|check|use|lay boring ]...
+  [ boring pick|pick no|check|use|lay [,...] ]
+```
+### location
+If location is ommited, it is placed into player's inventory.
+- **static** keyword means that item is not removed from that node by picking (albeit it still can be removed by mod command *delitem*)
+- **location** keyword
+- **no** keyword means that item is not located anywhere (can be placed by mod command *additem*)
+- STR32 *nodeName* places the item to the node
+- **player** keyword places the item into player's inventory.
+
+### check
+If check is omitted, the item is not displayed as a subject to check. Besides any item in the player's inventory or in the node with the player can be checked.
+- **first** keyword applies the mod only on the first check
+- **check** keyword
+- STR512 *(cond)* mod is run only if the condition is satisfied
+- STR1024 *"textMod"* a mod is created; it displays the message 
+- STR32 modName a mod is associated with this action
+
+There can be multiple check statements. The last satisfying command is used, but the cond statements, if satisfied, have higher priority and keyword **first** has even higher priority than cond.
+
+### lay
+If lay is omitted, the player can't get rid of that item (unless by mod command *delitem*). Besides any item in the player's inventory can be returned in some node. The meaning of other commands is as described in check.
+
+### pick
+If pick is ommited, the item can't be picked.
+- **no** keyword leaves the item in the node on pick attempt, but still runs the mod
+- STR1024 *"textMod"* also places the item into player's inventory (unless **no** keyword was used)
+
+The meaning of other commands is as described in check.
+
+### use
+If use is ommited, the item can't be used. Only items in player's inventory can be used.
+- **on** keyword uses the item on some other item placed in player's inventory or in the node where the player is located.
+
+The meaning of other commands is as described in check. The **on** priority is higher than **first** priority.
