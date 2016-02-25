@@ -94,6 +94,26 @@ path fromNode "Description" toNode [modName]
 - STR32 *toNode* unique node identifier; the destination of player's movement
 - optional STR32 *modName* unique mod identifier; mod which is executed on the movement; there is a special mod **move** which (if exists) is executed on every move
 
+### pick, check, use, lay
+Globally used item action. Details are described in item action, except in the global form item name immediatelly follows action keyword.
+**Syntax**
+```
+  [ [first] pick itemName [no] [(cond)] "textMod"|modName ]...
+  [ [first] check itemName [(cond)] "textMod"|modName ]...
+  [ [first] use itemName [on target] [(cond)] "textMod"|modName ]...
+  [ [first] lay itemName [(cond)] "textMod"|modName ]...
+```
+- STR32 *itemName* item identifier on which the action is performed.
+
+## section nodes
+Summary syntax for nodes.
+**Example**
+```
+nodes
+  bathroom "You are in bathroom."
+  hall "You are in hall."
+  livingroom "You are in living room."
+```
 ## section vars
 Summary syntax for vars.
 **Example**
@@ -116,17 +136,6 @@ properties
 
 ## section map
 Summary syntax for paths.
-**Syntax**
-```
-map
-  fromNode "Description" toNode [modName]
-  ...
-```
-- STR32 *fromNode* unique node identifier; node which the player wishes to leave
-- STR32 *"Description"* used as "Go" option. The first big letter is used as activating key and must be unique in node "Go" option.
-- STR32 *toNode* unique node identifier; the destination of player's movement
-- optional STR32 *modName* unique mod identifier; mod which is executed on the movement; there is a special mod **move** which (if exists) is executed on every move
-
 **Example**
 ```
 map
@@ -140,7 +149,7 @@ Describes an item in the game: where it is located, how it can be picked, checke
 
 **Syntax**
 ```
-item name "show" ["appendix"]
+item name "sign" ["appendix"]
   [ [static] location no|nodeName|player ]
   [ [first] pick [no] [(cond)] "textMod"|modName ]...
   [ [first] check [(cond)] "textMod"|modName ]...
@@ -149,6 +158,10 @@ item name "show" ["appendix"]
   [ pick [no]|check|use|lay boring ]...
   [ boring pick|pick no|check|use|lay [,...] ]
 ```
+- STR32 *name* unique item identifier
+- STR64 *"sign"* what is displayed to the player in item actions
+- STR1024 *"appendix"* what is appended to the node description if the item lays there
+
 ### location
 If location is ommited, it is placed into player's inventory.
 - **static** keyword means that item is not removed from that node by picking (albeit it still can be removed by mod command *delitem*)
@@ -201,3 +214,22 @@ item key "Key"
   use on doors (atnode room) unlockDoors
   lay boring
 ```
+
+## section mod
+Mod is an action invoked by item pick, check, use or lay or by traversing node.
+**Syntax**
+```
+mod modName
+  [ [(cond)] message "description"]...
+  [ [(cond)] additem nodeName itemName]...
+  [ [(cond)] additem itemName]...
+  [ [(cond)] delitem itemName]...
+  [ [(cond)] setitem itemName "itemSign" ["itemAppendix"] ]...
+  [ [(cond)] setnode nodeName "description"]...
+  [ [(cond)] addpath fromNode "description" toNode]...
+  [ [(cond)] delpath fromNode toNode]...
+  [ [(cond)] teleport node]...
+  [ [(cond)] var varName :=|+=|-=|*= value]...
+  [ [(cond)] callmod modName]...
+  [ [(cond)] skip linesCount]...
+  [ [(cond)] return]
