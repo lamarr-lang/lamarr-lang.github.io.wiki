@@ -34,10 +34,16 @@ start "Welcome to the game. Play or die!" arena
 
 ### node
 ```
-arena "You've came into the arena. The crowds are cheering."
+node nodeName "Node description"
 ```
-- STR32 *node* unique node identifier
+- STR32 **node** keyword
+- STR32 *nodeName* unique node identifier
 - STR1024 *"string"* Node description.
+
+**Example**
+```
+node arena "You've came into the arena. The crowds are cheering."
+```
 
 ### var
 Declares and defines a variable. For time being, variables can contain integers only.
@@ -77,14 +83,45 @@ property strength "Current strength" 1-21
 ```
 **Output:** Current strength(17)
 
+### path
+Describes path from node to node. Every path is one-way!
+**Syntax**
+```
+path fromNode "Description" toNode [modName]
+```
+- STR32 *fromNode* unique node identifier; node which the player wishes to leave
+- STR32 *"Description"* used as "Go" option. The first big letter is used as activating key and must be unique in node "Go" option.
+- STR32 *toNode* unique node identifier; the destination of player's movement
+- optional STR32 *modName* unique mod identifier; mod which is executed on the movement; there is a special mod **move** which (if exists) is executed on every move
+
+## section vars
+Summary syntax for vars.
+**Example**
+```
+vars
+  strength:= 13-17
+  dexterity:= 9-11
+  resistance:= 12-16
+```
+
+## section properties
+Summary syntax for properties.
+**Example**
+```
+properties
+  strength "Strength" 1-21
+  dexterity "Dexterity" 1-21
+  resistance "Resistance" 1-21
+```
+
 ## section map
+Summary syntax for paths.
 **Syntax**
 ```
 map
-  [oneway] fromNode "Description" toNode [modName]
+  fromNode "Description" toNode [modName]
   ...
 ```
-- optional **oneway** keyword means the path is not bidirectional
 - STR32 *fromNode* unique node identifier; node which the player wishes to leave
 - STR32 *"Description"* used as "Go" option. The first big letter is used as activating key and must be unique in node "Go" option.
 - STR32 *toNode* unique node identifier; the destination of player's movement
@@ -95,7 +132,7 @@ map
 map
   room "Out" corridor wentOut
   corridor "Room" room
-  oneway corridor "Hall" hall
+  corridor "Hall" hall
 ```
 
 ## section item
