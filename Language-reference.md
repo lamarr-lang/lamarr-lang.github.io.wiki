@@ -240,10 +240,6 @@ Conditions are written inline in brackets see (cond) above. Members are separate
 
 **Syntax**
 ```
-(
-[atnode [no] nodeName] [,...]
-[, hasitem [no] itemName] [,...]
-[, var varName <|>|= value] [,...]
-[, number%]
-)
+([atnode [no] nodeName] [,...] [, hasitem [no] itemName] [,...]
+[, var varName <|>|= value] [,...] [, number%])
 ```
