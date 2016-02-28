@@ -286,12 +286,14 @@ RHS can contain var names. It is always copied by value by the time of call.
 - value-range - the RHS is any number between value and range (inclusive). Range has to be greater than value.
 
 ** Examples **
+```
 var x:= 2
 var y := 7/x # y is 3
 var z :=1-y # z is 1 or 2 or 3
 var y+= 6 /z # y is 9 or 6 or 5
 var u:= 9
 var u*= 1/x # u is 4 
+```
 
 ## Conditions
 Conditions are written inline in brackets see (cond) above. Members are separated with comma, condition is satisfied if all members are satisfied.
