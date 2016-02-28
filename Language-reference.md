@@ -281,9 +281,9 @@ Alters variable.
 
 ### var rhs
 RHS can contain var names. It is always copied by value by the time of call.
-1. *value* - the RHS is this value
-2. value/divider - the RHS is this fraction. The result is converted to integer (fraction part is discarded)
-3. value-range - the RHS is any number between value and range (inclusive). Range has to be greater than value.
+- *value* - the RHS is this value
+- value/divider - the RHS is this fraction. The result is converted to integer (fraction part is discarded)
+- value-range - the RHS is any number between value and range (inclusive). Range has to be greater than value.
 
 ** Examples **
 var x:= 2
