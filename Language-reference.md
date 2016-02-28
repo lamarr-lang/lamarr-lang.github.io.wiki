@@ -229,11 +229,69 @@ mod modName
   [ [(cond)] addpath fromNode "description" toNode]...
   [ [(cond)] delpath fromNode toNode]...
   [ [(cond)] teleport node]...
-  [ [(cond)] var varName :=|+=|-=|*= value[/divider] ]...
+  [ [(cond)] var varName :=|+=|-=|*= value[/divider|-range] ]...
   [ [(cond)] callmod modName]...
   [ [(cond)] skip linesCount]...
   [ [(cond)] return]
 ```
+### message
+Displays text and waits for keypress, then clears the screen.
+- STR1024 *"description"* text to be displayed
+
+### additem
+Adds item to player's inventory or node.
+- STR32 *nodeName* where the item will be added. If ommited, the item will be added into player's inventory.
+- STR32 *itemName* id of that item
+
+### delitem
+Removes item from player's inventory or node.
+- STR32 *itemName* id of item to be removed
+
+### setitem
+Sets the item sign and description.
+- STR32 *itemName* id of the item to be set
+- STR64 *"sign"* new sign of that item
+- STR1024 *"description"* new description of that item
+
+### setnode
+Sets node description.
+- STR32 *nodeName* id of the the node to be set
+- STR1024 *"description"* new node description
+
+### addpath
+Adds oneway path connection between nodes
+- STR32 *fromNode* starting node of the path
+- STR64 *"description"* description of the path. The first big letter will be used as the activating key.
+- STR32 *toNode* ending node of the path
+
+### delpath
+Removes oneway path connection between nodes
+- STR32 *fromNode* starting node of the path
+- STR32 *toNode* ending node of the path
+
+### teleport
+Teleports player to any node
+- STR32 *node* node id of the destination
+
+### var
+Alters variable.
+- **var** keyword
+- STR32 *varName* id of the variable
+- STR2 := | += | -= | *= assign | increase | decrease | multiply operator. The rest of the command is RHS (right hand side) and can come in one of the following forms:
+
+### var rhs
+RHS can contain var names. It is always copied by value by the time of call.
+1. *value* - the RHS is this value
+2. value/divider - the RHS is this fraction. The result is converted to integer (fraction part is discarded)
+3. value-range - the RHS is any number between value and range (inclusive). Range has to be greater than value.
+
+** Examples **
+var x:= 2
+var y := 7/x # y is 3
+var z :=1-y # z is 1 or 2 or 3
+var y+= 6 /z # y is 9 or 6 or 5
+var u:= 9
+var u*= 1/x # u is 4 
 
 ## Conditions
 Conditions are written inline in brackets see (cond) above. Members are separated with comma, condition is satisfied if all members are satisfied.
@@ -243,3 +301,15 @@ Conditions are written inline in brackets see (cond) above. Members are separate
 ([atnode [no] nodeName] [,...] [, hasitem [no] itemName] [,...]
 [, var varName <|>|= value] [,...] [, number%])
 ```
+
+### atnode
+- STR32 *nodeName* cond is satisfied if player is (or is not if **no** is prepended) in that node.
+
+### hasitem
+- STR32 *itemName* cond is satisfied if player has (or has not if **no** is prepended) specified item in his inventory.
+
+### var
+- STR32 or INT32 *value* test specified value. RHS can be integer constant or variable
+
+### %
+- INT32 condition is satisfied with probability (i.e. 25%)
