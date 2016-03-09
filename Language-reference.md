@@ -100,6 +100,7 @@ action nodeName|cond description message|modName
 **Example**
 ```
 action vez "Vykouknout z věže" "Vykouknul jsi z věže."
+```
 
 ### path
 Describes path from node to node. Every path is one-way!
