@@ -197,11 +197,15 @@ item name "sign" ["appendix"]
 
 ### location
 If location is ommited, it is placed into player's inventory.
-- **static** keyword means that item is not removed from that node by picking (albeit it still can be removed by mod command *delitem*)
 - **location** keyword
 - **no** keyword means that item is not located anywhere (can be placed by mod command *additem*)
 - STR32 *nodeName* places the item to the node
 - **player** keyword places the item into player's inventory.
+
+### resource (or resources)
+Resource item is not removed from node if player takes it.
+- ** resource** keyword
+- STR32 nodeName nodes, where the item will be available as resource.
 
 ### check
 If check is omitted, the item is not displayed as a subject to check. Besides of that, any item in the player's inventory or in the node with the player can be checked.
