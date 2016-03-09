@@ -56,12 +56,12 @@ var varName:= number|range|anotherVar
 - STR32 *varName* unique variable identifier
 - **:=** assign operator
 - INT32 *number* is an integer constant
-- STR32 *range* is in format i.e. 1-6 (spaces around dash possible, pick a random number from 1 to 6 inclusive)
+- STR32 *range* is in format i.e. 1 to 6 (spaces around dash possible, pick a random number from 1 to 6 inclusive)
 - STR32 *anotherVar* is another variable (copied by value)
 
 **Example**
 ```
-var strength := 13 - 18
+var strength := 13 to 18
 ```
 If non-declared variable is used, no error is generated, the variable is auto-created on the first use and assigned to 0.
 
@@ -79,9 +79,27 @@ property varName "show" [range]
 
 **example**
 ```
-property strength "Current strength" 1-21
+property strength "Current strength" 1 to 21
 ```
 **Output:** Current strength(17)
+
+### action
+Defines action performable besides pick / check / use / lay items actions.
+
+**Syntax**
+```
+action nodeName|cond description message|modName
+```
+- **action** keyword
+- STR32 *nodeName* action is available at that node - equivalent to (atnode nodeName) condition
+- STR512 *cond* action is available if the condition is satisfied
+- STR64 *description* action description
+- STR1024 *message* displayed after the action is performed
+- STR32 *modName* mod run at the action
+
+**Example**
+```
+action vez "Vykouknout z věže" "Vykouknul jsi z věže."
 
 ### path
 Describes path from node to node. Every path is one-way!
@@ -96,6 +114,7 @@ path fromNode "Description" toNode [modName]
 
 ### pick, check, use, lay
 Globally used item action. Details are described in item action, except in the global form item name immediatelly follows action keyword.
+
 **Syntax**
 ```
   [ [first [count]] pick itemName [no] [(cond)] "textMod"|modName ]...
@@ -119,23 +138,35 @@ Summary syntax for vars.
 **Example**
 ```
 vars
-  strength:= 13-17
-  dexterity:= 9-11
-  resistance:= 12-16
+  strength:= 13 to 17
+  dexterity:= 9 to 11
+  resistance:= 12 to 16
 ```
 
 ## section properties
 Summary syntax for properties.
+
 **Example**
 ```
 properties
-  strength "Strength" 1-21
-  dexterity "Dexterity" 1-21
-  resistance "Resistance" 1-21
+  strength "Strength" 1 to 21
+  dexterity "Dexterity" 1 to 21
+  resistance "Resistance" 1 to 21
+```
+
+## section actions
+Summary syntax for action.
+
+**Example**
+```
+actions
+  vez "Vykouknout z věže" "Vykouknul jsi z věže."
+  (atnode vchod, var odhaleno=1) "Zaklepat na dveře" zaklepani
 ```
 
 ## section map
-Summary syntax for paths.
+Summary syntax for paths. Keyword *paths* is an alternative (*map* is deprecated).
+
 **Example**
 ```
 map
@@ -150,7 +181,8 @@ Describes an item in the game: where it is located, how it can be picked, checke
 **Syntax**
 ```
 item name "sign" ["appendix"]
-  [ [static] location no|nodeName|player ]
+  [ location no|nodeName|player ]
+  [ resource[s] nodeName [,...] ]
   [ [first [count]] pick [no] [(cond)] "textMod"|modName ]...
   [ [first [count]] check [(cond)] "textMod"|modName ]...
   [ [first [count]] use [on target] [(cond)] "textMod"|modName ]...
