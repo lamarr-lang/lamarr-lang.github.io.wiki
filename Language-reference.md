@@ -109,7 +109,7 @@ Describes path from node to node. Every path is one-way!
 path fromNode "Description" toNode [modName]
 ```
 - STR32 *fromNode* unique node identifier; node which the player wishes to leave
-- STR32 *"Description"* used as "Go" option. The first big letter is used as activating key and must be unique in node "Go" option.
+- STR64 *"Description"* used as "Go" option. The first big letter is used as activating key and must be unique in node "Go" option.
 - STR32 *toNode* unique node identifier; the destination of player's movement
 - optional STR32 *modName* unique mod identifier; mod which is executed on the movement; there is a special mod **move** which (if exists) is executed on every move
 
