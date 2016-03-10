@@ -261,6 +261,15 @@ item key "Key"
   lay boring
 ```
 
+## section boring
+Defines custom default messages for boring item actions. Tilde (~) is substituted for item name.
+```
+boring
+  pick "You picked the ~."
+  pick no "You can't pick the ~."
+  check "You checked the ~ and found nothing unusual."
+```
+
 ## section mod
 Mod is an action invoked by item pick, check, use or lay or by traversing node.
 **Syntax**
