@@ -34,9 +34,10 @@ start "Welcome to the game. Play or die!" arena
 
 ### node
 ```
-node nodeName "Node description"
+node [final] nodeName "Node description"
 ```
 - STR32 **node** keyword
+- STR32 **final** keyword means final node (game over)
 - STR32 *nodeName* unique node identifier
 - STR1024 *"string"* Node description.
 
@@ -127,12 +128,13 @@ Globally used item action. Details are described in item action, except in the g
 
 ## section nodes
 Summary syntax for nodes.
+
 **Example**
 ```
 nodes
   bathroom "You are in bathroom."
   hall "You are in hall."
-  livingroom "You are in living room."
+  final livingroom "You are in living room."
 ```
 ## section vars
 Summary syntax for vars.
