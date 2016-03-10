@@ -95,13 +95,13 @@ Defines action performable besides pick / check / use / lay items actions.
 
 **Syntax**
 ```
-action nodeName|cond description message|modName
+action nodeName|cond "description" "message"|modName
 ```
 - **action** keyword
 - STR32 *nodeName* action is available at that node - equivalent to (atnode nodeName) condition
 - STR512 *cond* action is available if the condition is satisfied
-- STR64 *description* action description
-- STR1024 *message* displayed after the action is performed
+- STR64 *"description"* action description
+- STR1024 *"message"* displayed after the action is performed
 - STR32 *modName* mod run at the action
 
 **Example**
