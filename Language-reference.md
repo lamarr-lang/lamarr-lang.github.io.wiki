@@ -12,7 +12,13 @@ var x:= 0                                      <-- global command
 
 ### Compatibility
 
-All keywords are case-sensitive, it is recommended not to exceed 32 chars for identifiers and 1024 chars for strings. The source code should be saved in UTF-8. **Comments** are single line starting with #.
+All keywords are case-sensitive, it is recommended not to exceed 32 chars for identifiers and 1024 chars for strings. The source code should be saved in UTF-8. 
+
+### Comments
+
+Comments are single line starting with #.
+
+Multiline comments starts with heading #| and ends with trailing |#.
 
 ### Strings
 
@@ -119,10 +125,10 @@ Globally used item action. Details are described in item action, except in the g
 
 **Syntax**
 ```
-  [ [first [count]] pick itemName [no] [(cond)] "textMod"|modName ]...
+  [ [first [count]] pick [no] itemName [(cond)] "textMod"|modName ]...
   [ [first [count]] check itemName [(cond)] "textMod"|modName ]...
   [ [first [count]] use itemName [on target] [(cond)] "textMod"|modName ]...
-  [ [first [count]] lay itemName [(cond)] "textMod"|modName ]...
+  [ [first [count]] lay [no] itemName [(cond)] "textMod"|modName ]...
 ```
 - STR32 *itemName* item identifier on which the action is performed.
 
