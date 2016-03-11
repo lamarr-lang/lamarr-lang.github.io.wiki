@@ -410,14 +410,14 @@ The first 31 characters in UTF-8 table are non-printable special chars with this
 - **reserve** 26-31
 
 ### Format
-The above special characters are reffered as ^n (i.e. ^1 means separator 1):
+The above special characters are reffered as ^n (i.e. ^1 means separator 1). Brackets and ellipsis are not part of the code.
 
 ```
 ^1^2^3 (txgs header, most text editors destroys it if player tries to manually edit&save)
 (game version)^1(game position node name)
 [^9(node description)
   [^4(dir description)^1(dir move)^1[(dir mod)]]...
-  [^5resource]...
+  [^5(resource)]...
 ]...
 [^10(item location)^1(item nominative)^1(item appendix)
   [^4(item events called count)]...
