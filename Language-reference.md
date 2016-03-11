@@ -38,6 +38,20 @@ start "Welcome to the game. Play or die!" arena
 - STR1024 *"string"* welcome message to the game
 - STR32 *node* The starting text node
 
+### title
+```
+title "Demo game"
+```
+- STR32 **title** keyword
+- STR64 *"string"* title of the game
+
+### version
+```
+version 1.2
+```
+- STR32 **version** keyword
+- STR32+ *id* version id. Chars "." and ":" are allowed
+
 ### node
 ```
 node [final] nodeName "Node description"
@@ -385,3 +399,28 @@ Conditions are written inline in brackets see (cond) above. Members are separate
 
 ### %
 - INT32 condition is satisfied with probability (i.e. 25%)
+
+## Saving
+The save file has .txgs suffix, the filename is the same as the game. The data are in UTF-8, numbers are saved as digits, strings are shifted one position right in the UTF-8 chart ("Hello" is saved as "Ifmmp").
+
+The first 31 characters in UTF-8 table are non-printable special chars with this meaning:
+- **separators*** 1,2,3
+- **members** 4,5,6,7,8 (supports 100+ member types in entity)
+- **entities** 9-25 (so far node=9, item=10, action=11, mod=12, var=13)
+- **reserve** 26-31
+
+### Format
+The above special characters are reffered as ^n (i.e. ^1 means separator 1):
+
+- ^1^2^3 (txgs header, most text editors destroys it if player tries to manually edit&save)
+- (game version)^1(game position node name)
+- [^9(node name)^1(node description)
+-  [^4(dir description)^1(dir move)^1[(dir mod)]]...
+-  [^5resource]...
+- ]...
+- [^10(item name)^1(item location)^1(item nominative)^1(item appendix)
+-  [^4(item events called count)]...
+- ]...
+- [^11(action description)^1(action called count)]...
+- [^12(mod name)^1(mod called count)]...
+- [^13(var name)^1(var value)]...
